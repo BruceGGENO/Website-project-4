@@ -5,19 +5,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Imprint</title>
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="font-custom">
-    <div class="min-h-screen w-full bg-white px-4">
+<body class="bg-[#EFECEA]">
+    <div class="min-h-screen w-full px-4">
         <div>
             <!-- Header -->
             <div id="header" class="text-green-800 font-custom"></div>
 
             <!-- Company Information -->
-            <div class="lg:mt-60 lg:ml-96 md:ml-[3rem] md:mb-6 lg:ml-[5rem] lg:mb-10">
+            <div class="mt-20 lg:mt-60 lg:ml-96 md:ml-[3rem] md:mb-6 lg:ml-[5rem] lg:mb-10">
                 <p class="capitalize font-bold text-green-800 text-3xl mr-4 py-4">
                     IMPRINT
                 </p>
@@ -114,21 +112,11 @@
         loadComponents("footer", "../sections/footer.html");
     };
 
-    function setupMenuToggle() {
-        const menuBtn = document.querySelector("#menu img");
-
-        if (!menuBtn) {
-            setTimeout(setupMenuToggle, 50);
-            return;
-        }
-
-        menuBtn.addEventListener("click", function () {
-            if (this.src.includes("menu.png")) {
-                this.src = "vectors/close.png";
-            } else {
-                this.src = "vectors/menu.png";
-            }
-        });
+    function MenuToggle() {
+        const menu = document.getElementById("menuList");
+        const icon = document.getElementById("menuBtn");
+        menu.classList.toggle("hidden");
+        icon.src = menu.classList.contains("hidden") ? "/vectors/menu.png" : icon.src = "/vectors/close.png";
     }
 </script>
 

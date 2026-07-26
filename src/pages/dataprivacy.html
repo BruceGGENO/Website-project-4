@@ -9,7 +9,7 @@
     <title>Website project template</title>
 </head>
 
-<body>
+<body class="bg-[#EFECEA] font-custom">
     <div id="header" class="text-green-800 font-custom"></div>
     <div class="min-h-screen w-full mt-44">
         <div class="flex flex-col gap-1 px-6 md:gap-3 pb-12 md:px-6 lg:px-32 text-green-800">
@@ -642,21 +642,11 @@
         loadComponents("footer", "../sections/footer.html");
     };
 
-    function setupMenuToggle() {
-        const menuBtn = document.querySelector("#menu img");
-
-        if (!menuBtn) {
-            setTimeout(setupMenuToggle, 50);
-            return;
-        }
-
-        menuBtn.addEventListener("click", function () {
-            if (this.src.includes("menu.png")) {
-                this.src = "vectors/close.png";
-            } else {
-                this.src = "vectors/menu.png";
-            }
-        });
+    function MenuToggle() {
+        const menu = document.getElementById("menuList");
+        const icon = document.getElementById("menuBtn");
+        menu.classList.toggle("hidden");
+        icon.src = menu.classList.contains("hidden") ? "/vectors/menu.png" : icon.src = "/vectors/close.png";
     }
 </script>
 
