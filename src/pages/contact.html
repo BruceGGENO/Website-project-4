@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#EFECEA]">
+    <div class="min-h-screen w-full px-4">
+        <div>
+            <!-- Header -->
+            <div id="header" class="text-green-800 font-custom"></div>
+
+            <!-- Company Information -->
+            <div class="mt-20 lg:mt-60 lg:ml-96 md:ml-[3rem] md:mb-6 lg:ml-[5rem] lg:mb-10">
+                <p class="capitalize font-bold text-green-800 text-3xl mr-4 py-4">
+                    IMPRINT
+                </p>
+
+                <p class="capitalize font-bold text-green-800 text-2xl pt-4">
+                    Agentur Baumeister
+                </p>
+
+                <p class="capitalize font-medium text-green-800 text-2xl">
+                    katrein baumeister
+                </p>
+
+                <p class="capitalize font-medium text-green-800 text-2xl">
+                    Böckhstraße 13
+                </p>
+
+                <p class="capitalize font-medium text-green-800 text-2xl">
+                    10967 Berlin
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact & Disclaimer -->
+        <div class="flex flex-col gap-3 md:flex-row justify-between md:mx-10 xl:justify-center xl:gap-[10rem]">
+            <!-- Contact Information -->
+            <div class="font-bold w-[23rem] h-[20rem] md:w-[30rem] md:text-2xl">
+                <div class="ml-2 mb-3">
+                    <p class="capitalize font-medium text-green-800 text-2xl">
+                        +49 (0)30 - 490827 87
+                    </p>
+
+                    <p class="ml-1 font-medium text-green-800 text-2xl">
+                        hallo@agentur-baumeister.com
+                    </p>
+                </div>
+
+                <div class="ml-2 mb-3">
+                    <p class="capitalize font-bold text-green-800 text-2xl pt-2">
+                        UST-IDNR
+                    </p>
+
+                    <p class="font-medium text-green-800 text-2xl">
+                        DE 274 486 923
+                    </p>
+                </div>
+
+                <div class="ml-2 mb-3">
+                    <p class="capitalize font-bold text-green-800 text-2xl pt-2">
+                        REGISTERED OFFICE
+                    </p>
+
+                    <p class="font-medium text-green-800 text-2xl">
+                        Berlin, Germany
+                    </p>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="w-[23rem] h-[30rem] mt-[1rem] md:w-[30rem]">
+                <div class="mb-3">
+                    <p class="capitalize font-bold text-green-800 text-2xl py-3 md:ml-[13rem]">
+                        DISCLAIMER
+                    </p>
+
+                    <p class="font-normal text-green-800 text-2xl md:text-right md:mr-3 lg:mr-15">
+                        Despite all due care, no liability can be accepted for the
+                        accuracy, completeness, and up-to-dateness provided. The same
+                        applies to third-party websites to which
+                        www.agentur-baumeister.com links. Katrien Baumeister and Agentur
+                        Baumeister accept no liability for the content of these websites.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Diagram -->
+        <div id="footer" class="text-green-800"></div>
+        <!-- Removed the diagram -->
+    </div>
+</body>
+<script>
+    const loadComponents = (id, url) => {
+        fetch(url)
+            .then((response) => response.text())
+            .then((html) => {
+                document.getElementById(id).innerHTML = html;
+            });
+    };
+
+
+
+    window.onload = () => {
+        loadComponents("header", "../sections/header.html");
+        loadComponents("footer", "../sections/footer.html");
+    };
+
+    function MenuToggle() {
+        const menu = document.getElementById("menuList");
+        const icon = document.getElementById("menuBtn");
+        menu.classList.toggle("hidden");
+        icon.src = menu.classList.contains("hidden") ? "/vectors/menu.png" : icon.src = "/vectors/close.png";
+    }
+</script>
+
+</html>
