@@ -7,7 +7,16 @@ module.exports = {
     "./sections/**/*.html"
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        'custom': 'Century Gothic'
+      },
+      fontWeight: {
+        '450': '450',
+        '550': '550',
+        '650': '650',
+      }
+    },
   },
   plugins: [],
 }
